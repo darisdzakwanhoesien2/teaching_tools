@@ -616,3 +616,261 @@ Git push → GitHub Actions → Docker build → ECR → ECS deploy
 - **A/B testing infra** — LaunchDarkly / Flagsmith for feature flags
 - **Custom query language** — DSL for syllabus graph traversal (e.g., "find all questions covering P3.1 and P3.2 but requiring calculation")
 - **Data lake** — Export all datasets to S3 Parquet for Athena / Redshift analytics
+
+---
+
+# Competitive Analysis
+
+---
+
+## 1. Competitive Landscape — 10 Similar Apps & Companies
+
+### 1.1 ExamSoft (acquired by Turnitin)
+
+| Aspect | Detail |
+| :--- | :--- |
+| **What they do** | Secure digital assessment platform for higher ed, certification, and enterprise. Locked-down test environment (Examplify), remote proctoring (ExamMonitor), performance analytics, accreditation reporting. |
+| **Tech stack** | AWS (EC2, S3, RDS, containers, Lambda), microservices architecture, New Relic monitoring. Frontend unknown (likely React). |
+| **Business model** | Institutional site licenses (FTE-based tiers). Per-exam proctoring add-ons. Acquired by Turnitin in 2023 — pricing not public. |
+| **Scale** | ~2,400 programs globally, millions of exams delivered. ~106 employees. $15M raised before acquisition. |
+| **What makes them successful** | First-mover in locked-down digital exams; deep LMS integrations (Blackboard, Canvas, Moodle, D2L); accreditation-grade analytics (ABA, nursing boards); strong brand trust in high-stakes testing. |
+| **Differentiation gap** | Heavy, expensive, institution-focused. **Teaching Tools** is lightweight, free, and targets individual educators/curriculum developers working with unstructured text, not proctored exam delivery. |
+
+### 1.2 ProProfs Quiz Maker
+
+| Aspect | Detail |
+| :--- | :--- |
+| **What they do** | SaaS quiz, test, training, and survey creation platform with AI question generation. Part of a broader suite (Knowledge Base, CRM, Live Chat). |
+| **Tech stack** | PHP, Laravel, React, MySQL, MongoDB, Redis, Docker, Python, TypeScript, AWS. |
+| **Business model** | Freemium (basic free, paid plans $20–$200/mo for premium features). Serves 15M+ users across 150+ countries. |
+| **Scale** | ~$10–25M revenue, ~215 employees. 15M monthly users, used by Sony, Cisco, Adobe, Harvard, Yale. |
+| **What makes them successful** | Extremely broad feature set (quizzes, training, surveys, knowledge base); freemium funnel; AI question generator; massive library of 1M+ pre-built quizzes; strong SMB/enterprise dual-market strategy. |
+| **Differentiation gap** | ProProfs is a generic quiz maker. **Teaching Tools** is purpose-built for extracting questions from unstructured/OCR/PDF text and mapping them to syllabus codes — a workflow no competitor addresses directly. |
+
+### 1.3 MasteryConnect (acquired by Instructure)
+
+| Aspect | Detail |
+| :--- | :--- |
+| **What they do** | K-12 formative assessment and competency-based learning platform. Teachers track student mastery against state standards, create assessments, and analyze performance data. |
+| **Tech stack** | Ruby on Rails, AngularJS, Sidekiq, PostgreSQL, WordPress frontend (legacy). Now integrated with Canvas LMS. |
+| **Business model** | District/school site licenses. Acquired by Instructure (Canvas) for $42.5M in 2019. Now bundled as "Mastery" within the Canvas ecosystem. |
+| **Scale** | K-12 districts across US. Pre-acquisition: ~$12.4M revenue, raised $34.1M from Zuck, Dell foundation, etc. |
+| **What makes them successful** | Tight alignment to US state standards; real-time mastery tracking; seamless Canvas integration; visual trackers that teachers actually use daily. |
+| **Difference gap** | Closed, US-standards-specific, locked to Canvas. **Teaching Tools** is open-source, syllabus-agnostic (works with any curriculum taxonomy), and focuses on question **extraction** from raw text — not on student tracking. |
+
+### 1.4 Questionmark (acquired by Learnosity)
+
+| Aspect | Detail |
+| :--- | :--- |
+| **What they do** | Enterprise-grade assessment management platform covering the full lifecycle: authoring, delivery, scoring, analytics. FedRAMP Authorized, ISO 27001 certified. |
+| **Tech stack** | Drupal, ASP.NET, MySQL, Oracle, Workday integration, Google Cloud, Tableau, Python. |
+| **Business model** | Enterprise subscription (tiered by features/scale). 750+ enterprise customers (Boeing, Genentech, PetSmart). Acquired by Learnosity in 2021. |
+| **Scale** | 750+ organizations, 95M+ assessments delivered. 30+ years in market. |
+| **What makes them successful** | Enterprise security/compliance (FedRAMP); full lifecycle coverage; native Workday/Cornerstone integrations; 70+ report types; 30 years of institutional trust. |
+| **Difference gap** | Questionmark is for large-scale enterprise certification/compliance. **Teaching Tools** is for individual educators wrangling unstructured question data — no compliance overhead, no licensing cost. |
+
+### 1.5 Respondus
+
+| Aspect | Detail |
+| :--- | :--- |
+| **What they do** | Test authoring tool (Respondus 4) and lockdown browser + remote proctoring (LockDown Browser, Respondus Monitor). Used by K-12, higher ed, and certification. |
+| **Tech stack** | Windows desktop app (Respondus 4), AWS cloud services, browser extensions (LockDown Browser). |
+| **Business model** | Campus-wide licenses ($1,695–$2,945+/yr based on FTE). Single-user licenses available. 100% employee-owned, debt-free, no outside investors. |
+| **Scale** | Hundreds of millions of exams/year. 2 decades in market. 95%+ renewal rate. Small team (estimated ~30-50 employees). |
+| **What makes them successful** | Ultra-reliable lockdown browser; deep LMS integrations (70+ partners); frictionless campus licensing; privacy-respecting proctoring; 20-year reputation. |
+| **Difference gap** | Desktop-only authoring, focused on exam security. **Teaching Tools** is web-based (Streamlit), code-driven (Python/Pandas), built for AI-assisted extraction workflows — not for proctoring. |
+
+### 1.6 Edulastic (now Pear Assessment, acquired by GoGuardian)
+
+| Aspect | Detail |
+| :--- | :--- |
+| **What they do** | K-12 online formative assessment with technology-enhanced items. Teachers create assessments from 110k+ standards-aligned questions, get instant auto-scoring, and track standards mastery. |
+| **Tech stack** | Elasticsearch, MongoDB, Redis, GoGuardian infrastructure post-acquisition. |
+| **Business model** | Freemium (free teacher version, paid Enterprise for schools/districts). Acquired by GoGuardian in 2021. |
+| **Scale** | 9M+ students, 19,000+ schools. GoGuardian + Pear Deck + Edulastic combined reach 1 in 3 US K-12 students. ~$11.5M revenue pre-acquisition. |
+| **What makes them successful** | Massive pre-built question bank (110k+ items); Google Classroom integration; instant auto-scoring frees teacher time; popular free tier drives district-wide adoption. |
+| **Difference gap** | Curated content library approach — you use **their** questions. **Teaching Tools** ingests **your** questions from PDFs, OCR, or model output, then structures them — works with any curriculum, any language, any source format. |
+
+### 1.7 iSpring QuizMaker
+
+| Aspect | Detail |
+| :--- | :--- |
+| **What they do** | Desktop quiz authoring tool for Windows. 14 question types, branching, SCORM/xAPI output. Popular in corporate L&D and higher ed. |
+| **Tech stack** | Windows desktop app (.NET), publishes to HTML5/SCORM. PHP website. |
+| **Business model** | Per-user subscription: $470/user/year. Volume discounts. Free 14-day trial. Part of iSpring Suite ($970/user/yr). |
+| **Scale** | Mid-sized corporate L&D segment leader. Compatible with 156 LMSs. |
+| **What makes them successful** | Polished authoring UX; broad question type library; SCORM output works with any LMS; established corporate L&D channel; excellent support. |
+| **Difference gap** | Windows-only desktop app, $470/yr, SCORM-centric. **Teaching Tools** is free, open-source, web-based (Streamlit), Python-driven, and built around JSON/CSV data pipelines — no lock-in, no per-seat cost. |
+
+### 1.8 Quizlet
+
+| Aspect | Detail |
+| :--- | :--- |
+| **What they do** | Digital flashcard and study platform. Users create or browse 500M+ study sets across all subjects. Includes Learn mode, Q-Chat AI tutor, practice tests, games. |
+| **Tech stack** | Cloudflare, Atlassian Cloud, React, Node.js, iOS/Android native apps. |
+| **Business model** | Freemium: free tier with ads, Quizlet Plus ($35.99/yr) removes ads + adds AI features. $1B valuation, $62M raised from General Atlantic, Union Square Ventures. |
+| **Scale** | 60M+ monthly active users. Series C, valued at $1B. ~200-300 employees. |
+| **What makes them successful** | Massive network effects (500M+ study sets); gamified UX; AI-powered learning modes; strong mobile apps; free tier drives viral student adoption. |
+| **Difference gap** | Consumer-facing, teacher-optional, focused on memorization. **Teaching Tools** is a professional tool for educators to build/manage question banks — not a student-facing study app. |
+
+### 1.9 Knewton Alta (acquired by Wiley)
+
+| Aspect | Detail |
+| :--- | :--- |
+| **What they do** | Adaptive learning courseware for higher ed. Continuously diagnoses student proficiency, delivers personalized content and remediation. Covers intro-level courses (math, chem, econ, stats). |
+| **Tech stack** | React, Node.js, Python, AWS. Adaptive engine (proprietary). |
+| **Business model** | Per-student pricing ($49.95/semester or $14.95/month). B2B via institutional adoption. Acquired by Wiley in 2019. |
+| **Scale** | Used in 300+ colleges and universities pre-acquisition. Revenue ~$10-50M range. |
+| **What makes them successful** | Real-time adaptive remediation; integrated OER content reduces textbook costs; actionable instructor dashboards; backed by Wiley's distribution. |
+| **Difference gap** | Closed, subject-limited content. **Teaching Tools** is format-agnostic — any subject, any language, any question type — and focuses on the **authoring/organization** layer rather than the delivery/adaptivity layer. |
+
+### 1.10 Cognii
+
+| Aspect | Detail |
+| :--- | :--- |
+| **What they do** | AI-powered virtual learning assistant. Natural-language conversation-based tutoring, open-response assessment with automatic scoring, personalized adaptive learning paths. |
+| **Tech stack** | Proprietary NLP/AI engine, web/mobile frontend. Python-based ML backend. |
+| **Business model** | B2B partnerships with K-12, higher ed, corporate training. $870K raised (NSF grants). ~$3.4M revenue. |
+| **Scale** | Small: ~1 employee (self-reported), $3.4M revenue. Multiple awards (NSF SBIR, EdTech awards). |
+| **What makes them successful** | Deep NLP for short-essay scoring; conversational AI tutoring (Bloom's 2-sigma); validated by academic research; NSF-funded credibility. |
+| **Difference gap** | Cognii grades open responses and tutors students. **Teaching Tools** structures and organizes raw question data — a complementary, upstream workflow. They could theoretically be combined. |
+
+---
+
+## 2. Competitive Landscape Summary
+
+| Company | Focus | Business Model | Scale | Core Differentiator |
+| :--- | :--- | :--- | :--- | :--- |
+| **ExamSoft** | Secure exam delivery | Site licenses | ~2,400 programs | Locked-down test environment + analytics |
+| **ProProfs** | Quiz/training creation | Freemium SaaS | 15M users, $10-25M | Broad suite, AI generation, 1M+ pre-built quizzes |
+| **MasteryConnect** | K-12 standards assessment | District licenses | $12.4M rev → Instructure | State standards alignment, Canvas integration |
+| **Questionmark** | Enterprise assessment | Enterprise subscription | 750+ orgs, 95M+ exams | FedRAMP security, full lifecycle |
+| **Respondus** | Test authoring + lockdown | Campus licenses | 2 decades, 95% renewal | Ultra-reliable, employee-owned, affordable |
+| **Edulastic (Pear)** | K-12 formative assessment | Freemium → District | 9M+ students, 19k schools | 110k pre-built items, auto-scoring |
+| **iSpring QuizMaker** | Desktop quiz authoring | $470/user/yr | 156 LMS compatible | Polished UX, SCORM output |
+| **Quizlet** | Flashcard study platform | Freemium ($35.99/yr) | 60M MAU, $1B valuation | Network effects, gamification, mobile |
+| **Knewton Alta** | Adaptive courseware | Per-student ($49.95) | 300+ universities | Real-time adaptive remediation |
+| **Cognii** | AI tutor + assessment | B2B partnerships | ~$3.4M rev | NLP essay scoring, conversational AI |
+
+---
+
+## 3. Where Teaching Tools Fits — Key Differentiators
+
+| Dimension | Incumbent Weakness | Teaching Tools Advantage |
+| :--- | :--- | :--- |
+| **Question source** | All competitors require manual entry or curated item banks | **Ingests unstructured text** — paste OCR, PDF output, model-generated JSON, or markdown tables directly |
+| **Syllabus mapping** | Locked to US state standards (MasteryConnect) or broad topics | **Arbitrary syllabus taxonomy** — any subject, any curriculum, any code format. The syllabus field is whatever you need it to be |
+| **Cost** | $470/user/yr (iSpring), $2k+ campus licenses (Respondus) | **Free, open-source** — zero licensing cost, run it yourself |
+| **Tech stack flexibility** | Proprietary, closed APIs, SCORM lock-in | **Open Python stack** — Pandas, FastAPI, JSON, CSV. Full data portability. Extend with 5 lines of Python |
+| **Extraction workflow** | No competitor handles "paste → validate → preview → save" for AI-generated question output | **First-class prompt-to-JSON pipeline** — designed for the educator-who-prompts-an-LLM workflow |
+| **Multi-dataset analytics** | Single-course or single-assessment silos | **Cross-dataset filtering** — combine all your question sets into one unified explorer with global syllabus/ keyword search |
+| **Deployment** | Cloud-only, vendor-hosted | **Local-first** — runs on any laptop, no internet needed. Data never leaves your machine unless you want it to |
+
+---
+
+## 4. Niche Recommendations
+
+### 4.1 Best Niche to Carve
+
+**"Unstructured-to-structured question pipeline for educators using AI."**
+
+No competitor in the list above addresses the workflow: *"I have raw text from a PDF/OCR/LLM output — I need to extract, validate, organize, and browse questions mapped to my curriculum."* This is the gap.
+
+### 4.2 Specific Opportunities
+
+| Opportunity | Why It Works | How to Execute |
+| :--- | :--- | :--- |
+| **AI-assisted question extraction** | Every educator now uses ChatGPT/Claude to generate questions. They need a tool to validate, organize, and store that output. | Enhance `app.py` with direct LLM API integration (OpenAI/Claude) — "paste syllabus → generate 10 questions → validate → save" in one click |
+| **Syllabus-agnostic question bank** | No existing tool lets you define your own syllabus taxonomy and tag questions against it — most are locked to US Common Core or similar. | Double down on the freeform syllabus_code field. Add a syllabus hierarchy editor (tree widget) so users define their curriculum tree once |
+| **Offline-first question management** | Most schools in developing regions have intermittent internet. Competitors are cloud-only. | Keep the local-first architecture. Add optional sync (p2p or self-hosted) for collaboration without a centralized SaaS |
+| **Markdown-native question parser** | Educators share questions in GitHub gists, Notion, Google Docs, WhatsApp. No tool handles paste-from-markdown-at-scale. | Make `04_Test_Question_Parser.py` the best markdown table → structured data converter in edtech. Add auto-detect of table format (CSV/TSV/Markdown/Grid Tables) |
+| **Combined analytics across question sets** | Teachers teach the same topic across multiple years/datasets. No tool aggregates them. | `03_Question_Combined.py` is already unique. Add trend analysis: "How did syllabus coverage change from 2023 to 2024?" |
+| **API-first question bank** | Most edtech tools are UI-only. **Teaching Tools** already has FastAPI for headless access. | Document and expand the API as the product's moat. A school could write a script to bulk-import 10k past exam papers via a single curl command |
+
+### 4.3 Avoid These Battles
+
+| Don't Compete On | Reason |
+| :--- | :--- |
+| **Secure exam delivery / proctoring** | ExamSoft and Respondus have 20-year moats. Expensive to build, high liability. |
+| **Student-facing study tools** | Quizlet and Kahoot! have network effects you cannot replicate. |
+| **Adaptive learning engines** | Knewton/Cognii spent 10+ years and millions on proprietary algorithms. |
+| **SCORM/LMS content packaging** | iSpring dominates this niche. The standard is painful and declining. |
+| **Enterprise compliance / FedRAMP** | Questionmark/ExamSoft own this. Requires $500k+ in certification overhead. |
+
+---
+
+## 5. Ecosystem Mermaid Diagram
+
+```mermaid
+flowchart TB
+    subgraph User["👤 Educator Workflow"]
+        RAW[Raw Source<br/>PDF / OCR / LLM Output / Markdown]
+        EXTRACT[Extract Questions<br/>app.py + prompt_loader]
+        VALIDATE[Validate Schema<br/>json_validator.py]
+        STORE[Store Dataset<br/>storage.py → data/*.json]
+        BROWSE[Browse & Filter<br/>02_Question / 03_Combined]
+        PARSE[Parse Test Tables<br/>04_Test_Question_Parser]
+        EXPORT[Export CSV/JSON<br/>saved_results.py]
+        ANALYZE[Syllabus Coverage<br/>Concept Frequency]
+    end
+
+    subgraph Competitors["🏢 Competitive Landscape"]
+        subgraph AssessmentPlatforms["Secure Delivery & Proctoring"]
+            EXAMSOFT[ExamSoft<br/>Locked-down exams]
+            RESPONDUS[Respondus<br/>LockDown Browser]
+            QUESTIONMARK[Questionmark<br/>Enterprise lifecycle]
+        end
+
+        subgraph QuizAuthoring["Quiz & Assessment Creation"]
+            PROPROFS[ProProfs<br/>Freemium quiz maker]
+            ISPRING[iSpring<br/>Desktop SCORM authoring]
+            EDULASTIC[Edulastic/Pear<br/>K-12 auto-scored tests]
+        end
+
+        subgraph StandardsTracking["Standards & Mastery Tracking"]
+            MASTERY[MasteryConnect<br/>K-12 standards progress]
+            KNEWTON[Knewton Alta<br/>Adaptive courseware]
+        end
+
+        subgraph StudentFacing["Student-Facing Study Tools"]
+            QUIZLET[Quizlet<br/>Flashcards + games]
+            COGNII[Cognii<br/>AI tutor + essay scoring]
+        end
+    end
+
+    subgraph TeachingTools["⭐ Teaching Tools Position"]
+        NICHE1[Ingests unstructured text<br/>from any source]
+        NICHE2[Syllabus-agnostic taxonomy<br/>not locked to US standards]
+        NICHE3[Local-first / free / open-source]
+        NICHE4[Cross-dataset analytics]
+        NICHE5[API-first headless access]
+    end
+
+    RAW --> EXTRACT
+    EXTRACT --> VALIDATE
+    VALIDATE --> STORE
+    STORE --> BROWSE
+    STORE --> ANALYZE
+    RAW --> PARSE
+    PARSE --> EXPORT
+    BROWSE --> ANALYZE
+
+    RAW -.->|No competitor<br/>accepts raw text| TeachingTools
+    ANALYZE -.->|Unique cross-dataset<br/>syllabus analytics| NICHE4
+    EXTRACT -.->|Unique AI-JSON<br/>validation pipeline| NICHE1
+
+    linkStyle 0,1,2,3,4,5,6,7 opacity:0.3
+
+    style TeachingTools fill:#e6ffe6,stroke:#2d8a2d,stroke-width:3px
+    style NICHE1 fill:#ccffcc,stroke:#2d8a2d
+    style NICHE2 fill:#ccffcc,stroke:#2d8a2d
+    style NICHE3 fill:#ccffcc,stroke:#2d8a2d
+    style NICHE4 fill:#ccffcc,stroke:#2d8a2d
+    style NICHE5 fill:#ccffcc,stroke:#2d8a2d
+    style Competitors fill:#f0f0f0,stroke:#666
+    style AssessmentPlatforms fill:#ffe6e6,stroke:#cc0000
+    style QuizAuthoring fill:#fff3e6,stroke:#cc6600
+    style StandardsTracking fill:#e6f0ff,stroke:#0066cc
+    style StudentFacing fill:#f0e6ff,stroke:#6600cc
+    style User fill:#f9f9f9,stroke:#999
+```
